@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { PhoneCall } from 'lucide-react';
-import { buildWhatsAppUrl, CONTACT, TEACHER_INFO } from '@/data/site-data';
+import { buildWhatsAppUrl, CONTACT, TEACHER_INFO, withBasePath } from '@/data/site-data';
 import { WhatsAppIcon } from './BrandIcons';
 import Reveal from './Reveal';
 
@@ -67,7 +67,7 @@ export default function FinalCtaSection() {
             >
               <div className="relative w-full max-w-xs sm:max-w-sm rounded-3xl overflow-hidden border border-gold/30 shadow-2xl bg-[#EAECEB]">
                 <Image
-                  src="/images/teacher/madura-portrait.jpg"
+                  src={withBasePath('/images/teacher/madura-portrait.jpg')}
                   alt={`${TEACHER_INFO.nameSi} – ${TEACHER_INFO.slogan}`}
                   width={1086}
                   height={1448}

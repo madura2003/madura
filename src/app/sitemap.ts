@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://madurakokila.vercel.app';
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://madura2003.github.io/madura';
 
   return [
     {

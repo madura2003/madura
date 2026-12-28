@@ -62,6 +62,16 @@ export const CONTACT = {
   tiktokHandle: '@madura.kokila',
 } as const;
 
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '/madura';
+
+export function withBasePath(path: string): string {
+  if (!path.startsWith('/')) return path;
+  if (!BASE_PATH || path === BASE_PATH || path.startsWith(`${BASE_PATH}/`)) {
+    return path;
+  }
+  return `${BASE_PATH}${path}`;
+}
+
 export function buildWhatsAppUrl(customMessage?: string): string {
   const message = customMessage ?? CONTACT.defaultMessage;
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -156,7 +166,7 @@ export const CLASS_LOCATIONS: LocationItem[] = [
 export const TUTE_MATERIALS: GalleryImage[] = [
   {
     id: 'tute-intro',
-    src: '/images/tutes/tute-intro-geography.jpg',
+    src: withBasePath('/images/tutes/tute-intro-geography.jpg'),
     width: 1600,
     height: 1142,
     title: 'භූගෝල විද්‍යාව හඳුන්වා දීම',
@@ -164,7 +174,7 @@ export const TUTE_MATERIALS: GalleryImage[] = [
   },
   {
     id: 'tute-01',
-    src: '/images/tutes/tute-01-systems.jpg',
+    src: withBasePath('/images/tutes/tute-01-systems.jpg'),
     width: 1600,
     height: 1142,
     title: 'Tute 01 – පද්ධති සංකල්පය',
@@ -172,7 +182,7 @@ export const TUTE_MATERIALS: GalleryImage[] = [
   },
   {
     id: 'tute-02',
-    src: '/images/tutes/tute-02-earth-structure.jpg',
+    src: withBasePath('/images/tutes/tute-02-earth-structure.jpg'),
     width: 1600,
     height: 1142,
     title: 'Tute 02 – පෘථිවි ව්‍යුහය හා සංයුතිය',
@@ -180,7 +190,7 @@ export const TUTE_MATERIALS: GalleryImage[] = [
   },
   {
     id: 'tute-03',
-    src: '/images/tutes/tute-03-data-statistics.jpg',
+    src: withBasePath('/images/tutes/tute-03-data-statistics.jpg'),
     width: 1600,
     height: 1142,
     title: 'Tute 03 – දත්ත හා තොරතුරු විශ්ලේෂණය',
@@ -188,7 +198,7 @@ export const TUTE_MATERIALS: GalleryImage[] = [
   },
   {
     id: 'tute-04',
-    src: '/images/tutes/tute-04-geomorphic.jpg',
+    src: withBasePath('/images/tutes/tute-04-geomorphic.jpg'),
     width: 1280,
     height: 914,
     title: 'Tute 04 – භූ රූපික ක්‍රියාවලිය',
@@ -199,7 +209,7 @@ export const TUTE_MATERIALS: GalleryImage[] = [
 export const STUDENT_WORKS: GalleryImage[] = [
   {
     id: 'weda-01',
-    src: '/images/weda/weda-01-mindmap-systems.jpg',
+    src: withBasePath('/images/weda/weda-01-mindmap-systems.jpg'),
     width: 929,
     height: 1258,
     title: 'පද්ධති සංකල්පය – Mind Map',
@@ -208,7 +218,7 @@ export const STUDENT_WORKS: GalleryImage[] = [
   },
   {
     id: 'weda-02',
-    src: '/images/weda/weda-02-yellow-mindmap.jpg',
+    src: withBasePath('/images/weda/weda-02-yellow-mindmap.jpg'),
     width: 1036,
     height: 1279,
     title: 'භෞතික භූගෝල විද්‍යාව – සටහන',
@@ -217,7 +227,7 @@ export const STUDENT_WORKS: GalleryImage[] = [
   },
   {
     id: 'weda-03',
-    src: '/images/weda/weda-03-dual-mindmap-closeup.jpg',
+    src: withBasePath('/images/weda/weda-03-dual-mindmap-closeup.jpg'),
     width: 1438,
     height: 1006,
     title: 'පද්ධති හා ගෝල – ද්විත්ව Mind Map',
@@ -226,7 +236,7 @@ export const STUDENT_WORKS: GalleryImage[] = [
   },
   {
     id: 'weda-04',
-    src: '/images/weda/weda-04-wallchart-biosphere.jpg',
+    src: withBasePath('/images/weda/weda-04-wallchart-biosphere.jpg'),
     width: 1030,
     height: 1280,
     title: 'පද්ධති සංකල්පය – බිත්ති ප්‍රස්තාරය (01)',
@@ -235,7 +245,7 @@ export const STUDENT_WORKS: GalleryImage[] = [
   },
   {
     id: 'weda-05',
-    src: '/images/weda/weda-05-wallchart-spheres.jpg',
+    src: withBasePath('/images/weda/weda-05-wallchart-spheres.jpg'),
     width: 979,
     height: 1280,
     title: 'පද්ධති සංකල්පය – බිත්ති ප්‍රස්තාරය (02)',
@@ -244,7 +254,7 @@ export const STUDENT_WORKS: GalleryImage[] = [
   },
   {
     id: 'weda-06',
-    src: '/images/weda/weda-06-wallchart-full.jpg',
+    src: withBasePath('/images/weda/weda-06-wallchart-full.jpg'),
     width: 960,
     height: 1280,
     title: 'සම්පූර්ණ බිත්ති සටහන',
@@ -253,7 +263,7 @@ export const STUDENT_WORKS: GalleryImage[] = [
   },
   {
     id: 'weda-07',
-    src: '/images/weda/weda-07-desk-mindmap.jpg',
+    src: withBasePath('/images/weda/weda-07-desk-mindmap.jpg'),
     width: 1600,
     height: 1028,
     title: 'පාඩම් මේසය මත Mind Map නිර්මාණ',
@@ -262,7 +272,7 @@ export const STUDENT_WORKS: GalleryImage[] = [
   },
   {
     id: 'weda-08',
-    src: '/images/weda/weda-08-study-desk.jpg',
+    src: withBasePath('/images/weda/weda-08-study-desk.jpg'),
     width: 1280,
     height: 960,
     title: 'ඉලක්කය වෙත යන පාඩම් මේසය',
@@ -271,7 +281,7 @@ export const STUDENT_WORKS: GalleryImage[] = [
   },
   {
     id: 'weda-09',
-    src: '/images/weda/weda-09-peradeniya-dream.jpg',
+    src: withBasePath('/images/weda/weda-09-peradeniya-dream.jpg'),
     width: 1280,
     height: 960,
     title: 'සරසවි සිහිනය සහ අධිෂ්ඨානය',
@@ -280,7 +290,7 @@ export const STUDENT_WORKS: GalleryImage[] = [
   },
   {
     id: 'weda-10',
-    src: '/images/weda/weda-10-study-corner.jpg',
+    src: withBasePath('/images/weda/weda-10-study-corner.jpg'),
     width: 960,
     height: 1280,
     title: 'ආලෝකමත් පාඩම් කලාපය',
@@ -289,7 +299,7 @@ export const STUDENT_WORKS: GalleryImage[] = [
   },
   {
     id: 'weda-11',
-    src: '/images/weda/weda-11-study-timetable.jpg',
+    src: withBasePath('/images/weda/weda-11-study-timetable.jpg'),
     width: 960,
     height: 1280,
     title: 'සතිපතා පාඩම් කාලසටහන',
@@ -304,7 +314,7 @@ export const FEATURED_REVIEW_QUOTE =
 export const STUDENT_REVIEWS: GalleryImage[] = [
   {
     id: 'review-01',
-    src: '/images/reviews/review-01-featured.jpg',
+    src: withBasePath('/images/reviews/review-01-featured.jpg'),
     width: 903,
     height: 1600,
     title: 'සිසු ප්‍රතිචාරය 01',
@@ -313,7 +323,7 @@ export const STUDENT_REVIEWS: GalleryImage[] = [
   },
   {
     id: 'review-02',
-    src: '/images/reviews/review-02-enthusiasm.jpg',
+    src: withBasePath('/images/reviews/review-02-enthusiasm.jpg'),
     width: 1080,
     height: 1392,
     title: 'සිසු ප්‍රතිචාරය 02',
@@ -321,7 +331,7 @@ export const STUDENT_REVIEWS: GalleryImage[] = [
   },
   {
     id: 'review-03',
-    src: '/images/reviews/review-03-easy-subject.jpg',
+    src: withBasePath('/images/reviews/review-03-easy-subject.jpg'),
     width: 1080,
     height: 543,
     title: 'සිසු ප්‍රතිචාරය 03',
@@ -329,7 +339,7 @@ export const STUDENT_REVIEWS: GalleryImage[] = [
   },
   {
     id: 'review-04',
-    src: '/images/reviews/review-04-marks.jpg',
+    src: withBasePath('/images/reviews/review-04-marks.jpg'),
     width: 1080,
     height: 893,
     title: 'සිසු ප්‍රතිචාරය 04',
@@ -338,7 +348,7 @@ export const STUDENT_REVIEWS: GalleryImage[] = [
   },
   {
     id: 'review-05',
-    src: '/images/reviews/review-05-recording.jpg',
+    src: withBasePath('/images/reviews/review-05-recording.jpg'),
     width: 1080,
     height: 1005,
     title: 'සිසු ප්‍රතිචාරය 05',

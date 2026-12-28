@@ -29,7 +29,7 @@ const fraunces = Fraunces({
 });
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://madurakokila.vercel.app';
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://madura2003.github.io/madura';
 
 export const viewport: Viewport = {
   themeColor: '#123D32',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
       'අ.පො.ස. උසස් පෙළ භූගෝල විද්‍යාව (සිංහල මාධ්‍යය) – BSc (Hons) in Geographical Information Science (GIS), University of Peradeniya.',
     images: [
       {
-        url: '/images/teacher/madura-hero.jpg',
+        url: `${siteUrl}/images/teacher/madura-hero.jpg`,
         width: 1330,
         height: 1182,
         alt: `${TEACHER_INFO.nameSi} – A/L Geography`,
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     title: `${TEACHER_INFO.slogan} | ${TEACHER_INFO.nameSi}`,
     description:
       'අ.පො.ස. උසස් පෙළ භූගෝල විද්‍යාව – සිංහල මාධ්‍යය | BSc (Hons) in GIS, University of Peradeniya',
-    images: ['/images/teacher/madura-hero.jpg'],
+    images: [`${siteUrl}/images/teacher/madura-hero.jpg`],
   },
   robots: {
     index: true,

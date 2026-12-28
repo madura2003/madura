@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Award, BookOpenCheck, Expand, GraduationCap, Lightbulb } from 'lucide-react';
-import { TEACHER_INFO, TUTE_MATERIALS } from '@/data/site-data';
+import { TEACHER_INFO, TUTE_MATERIALS, withBasePath } from '@/data/site-data';
 import ImageLightbox from './ImageLightbox';
 import Reveal from './Reveal';
 
@@ -47,7 +47,7 @@ export default function AboutSection() {
               />
               <div className="relative rounded-[1.75rem] overflow-hidden border border-forest/10 shadow-elevated bg-white">
                 <Image
-                  src="/images/teacher/madura-about.jpg"
+                  src={withBasePath('/images/teacher/madura-about.jpg')}
                   alt={`${TEACHER_INFO.nameSi} – ${TEACHER_INFO.university}`}
                   width={1086}
                   height={1448}

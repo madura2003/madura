@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { Award, CalendarDays, GraduationCap } from 'lucide-react';
-import { buildWhatsAppUrl, TEACHER_INFO } from '@/data/site-data';
+import { buildWhatsAppUrl, TEACHER_INFO, withBasePath } from '@/data/site-data';
 import { WhatsAppIcon } from './BrandIcons';
 
 export default function HeroSection() {
@@ -108,7 +108,7 @@ export default function HeroSection() {
               {/* Portrait Container */}
               <div className="relative rounded-[1.75rem] overflow-hidden border border-ivory/20 shadow-elevated bg-[#E9ECEA]">
                 <Image
-                  src="/images/teacher/madura-hero.jpg"
+                  src={withBasePath('/images/teacher/madura-hero.jpg')}
                   alt={`${TEACHER_INFO.nameSi} – ${TEACHER_INFO.subject}`}
                   width={1330}
                   height={1182}
