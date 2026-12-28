@@ -1,11 +1,9 @@
 /** @type {import('next').NextConfig} */
-const basePath = '/madura';
-
 const nextConfig = {
   output: 'export',
-  basePath,
+  basePath: '/madura',
   env: {
-    NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_BASE_PATH: '/madura',
   },
   images: {
     unoptimized: true,
