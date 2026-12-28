@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f8f7f2;
+    color: #17231f;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(22, 128, 91, 0.2);
+    color: #0c2a22;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.25rem;
+  }
+}
+
+/* Subtle topographic map contour textures */
+.topo-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D6B46A' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M-40 110 C20 55, 95 45, 160 85 C225 125, 290 95, 360 50'/%3E%3Cpath d='M-40 140 C30 85, 105 72, 170 115 C235 158, 295 130, 360 82'/%3E%3Cpath d='M-40 172 C40 118, 118 104, 180 148 C242 192, 300 165, 360 118'/%3E%3Cpath d='M-40 205 C50 155, 128 140, 190 184 C252 228, 305 202, 360 156'/%3E%3Cpath d='M-40 240 C58 192, 138 178, 200 220 C262 262, 312 240, 360 198'/%3E%3Cpath d='M-40 78 C12 28, 86 18, 150 54 C214 90, 282 62, 360 18'/%3E%3Cellipse cx='88' cy='252' rx='56' ry='28' transform='rotate(-14 88 252)'/%3E%3Cellipse cx='88' cy='252' rx='34' ry='15' transform='rotate(-14 88 252)'/%3E%3Cellipse cx='248' cy='62' rx='46' ry='22' transform='rotate(12 248 62)'/%3E%3Cellipse cx='248' cy='62' rx='24' ry='10' transform='rotate(12 248 62)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 360px 360px;
+}
+
+.topo-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23123D32' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M-40 110 C20 55, 95 45, 160 85 C225 125, 290 95, 360 50'/%3E%3Cpath d='M-40 140 C30 85, 105 72, 170 115 C235 158, 295 130, 360 82'/%3E%3Cpath d='M-40 172 C40 118, 118 104, 180 148 C242 192, 300 165, 360 118'/%3E%3Cpath d='M-40 205 C50 155, 128 140, 190 184 C252 228, 305 202, 360 156'/%3E%3Cpath d='M-40 240 C58 192, 138 178, 200 220 C262 262, 312 240, 360 198'/%3E%3Cellipse cx='88' cy='252' rx='56' ry='28' transform='rotate(-14 88 252)'/%3E%3Cellipse cx='88' cy='252' rx='34' ry='15' transform='rotate(-14 88 252)'/%3E%3Cellipse cx='248' cy='62' rx='46' ry='22' transform='rotate(12 248 62)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 380px 380px;
+}
+
+/* Restrained coordinate grid overlay */
+.geo-grid {
+  background-image:
+    linear-gradient(to right, rgba(214, 180, 106, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 180, 106, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle pulse for floating WhatsApp button */
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.wa-pulse-ring {
+  animation: wa-pulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .wa-pulse-ring {
+    animation: none;
+    opacity: 0;
+  }
+}

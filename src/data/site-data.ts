@@ -1,0 +1,348 @@
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+export interface ClassItem {
+  id: string;
+  name: string;
+  batch: '2027' | '2028';
+  type: string;
+  day: string;
+  time: string;
+  period: string;
+  whatsappMessage: string;
+}
+
+export interface LocationItem {
+  id: string;
+  name: string;
+  region: string;
+  mode: 'physical' | 'online';
+  modeLabel: string;
+  description: string;
+}
+
+export interface GalleryImage {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  title: string;
+  caption: string;
+  category?: 'notes' | 'study-space';
+}
+
+export const TEACHER_INFO = {
+  nameSi: 'මධුර කෝකිල',
+  nameEn: 'Madura Kokila',
+  slogan: 'හීන අස්වද්දන්න GEO පන්තිය',
+  subject: 'අ.පො.ස. උසස් පෙළ භූගෝල විද්‍යාව – සිංහල මාධ්‍යය',
+  subjectShort: 'A/L Geography • Sinhala Medium',
+  qualification: 'BSc (Hons) in Geographical Information Science (GIS)',
+  university: 'University of Peradeniya',
+  achievementShort: '2022 A/L මාතර දිස්ත්‍රික්කයේ 12 වන ස්ථානය',
+  achievementFull:
+    '2022 වසරේ අ.පො.ස. උසස් පෙළ කලා අංශයෙන් මාතර දිස්ත්‍රික්කයේ 12 වන ස්ථානය.',
+  bioParagraph1:
+    'පේරාදෙණිය විශ්වවිද්‍යාලයේ භූගෝලීය තොරතුරු විද්‍යාව (GIS) පිළිබඳ ගෞරව උපාධිධාරියෙකු වන මධුර කෝකිල, 2022 වසරේ අ.පො.ස. උසස් පෙළ කලා අංශයෙන් මාතර දිස්ත්‍රික්කයේ 12 වන ස්ථානය හිමිකරගත් අයෙකි.',
+  bioParagraph2:
+    'භූගෝල විද්‍යාව සරලව, පැහැදිලිව සහ මතකයේ රැඳෙන අයුරින් ඉගෙනීමට සිසුන්ට මඟ පෙන්වීම මෙම පන්තියේ අරමුණයි.',
+} as const;
+
+export const CONTACT = {
+  phoneDisplay: '077 083 8650',
+  phoneHref: 'tel:+94770838650',
+  whatsappNumber: '94770838650',
+  defaultMessage:
+    'ආයුබෝවන් සර්, ඔබගේ භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
+  youtubeUrl: 'https://www.youtube.com/@MaduraKokila-i7e',
+  youtubeHandle: '@MaduraKokila-i7e',
+  tiktokUrl: 'https://www.tiktok.com/@madura.kokila?_r=1&_t=ZS-9CVmLtWCnsw',
+  tiktokHandle: '@madura.kokila',
+} as const;
+
+export function buildWhatsAppUrl(customMessage?: string): string {
+  const message = customMessage ?? CONTACT.defaultMessage;
+  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export const NAV_LINKS: NavLink[] = [
+  { label: 'මුල් පිටුව', href: '#home' },
+  { label: 'ගුරුවරයා පිළිබඳ', href: '#about' },
+  { label: 'පන්ති කාලසටහන', href: '#schedule' },
+  { label: 'අපේ ළමයින්ගේ වැඩ', href: '#student-work' },
+  { label: 'සිසුන්ගේ අදහස්', href: '#reviews' },
+  { label: 'සම්බන්ධ වන්න', href: '#contact' },
+];
+
+export const CLASS_SCHEDULE: ClassItem[] = [
+  {
+    id: '2027-theory',
+    name: '2027 Theory',
+    batch: '2027',
+    type: 'Theory',
+    day: 'බදාදා',
+    time: '6:00 – 8:00',
+    period: 'ප.ව.',
+    whatsappMessage:
+      'ආයුබෝවන් සර්, 2027 Theory (බදාදා ප.ව. 6:00 – 8:00) භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
+  },
+  {
+    id: '2027-revision',
+    name: '2027 Revision',
+    batch: '2027',
+    type: 'Revision',
+    day: 'බදාදා',
+    time: '8:15 – 10:15',
+    period: 'රාත්‍රී',
+    whatsappMessage:
+      'ආයුබෝවන් සර්, 2027 Revision (බදාදා රාත්‍රී 8:15 – 10:15) භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
+  },
+  {
+    id: '2027-paper',
+    name: '2027 Paper Class',
+    batch: '2027',
+    type: 'Paper Class',
+    day: 'සෙනසුරාදා',
+    time: '8:00 – 10:00',
+    period: 'රාත්‍රී',
+    whatsappMessage:
+      'ආයුබෝවන් සර්, 2027 Paper Class (සෙනසුරාදා රාත්‍රී 8:00 – 10:00) භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
+  },
+  {
+    id: '2028-theory',
+    name: '2028 Theory',
+    batch: '2028',
+    type: 'Theory',
+    day: 'බදාදා',
+    time: '6:00 – 8:00',
+    period: 'ප.ව.',
+    whatsappMessage:
+      'ආයුබෝවන් සර්, 2028 Theory (බදාදා ප.ව. 6:00 – 8:00) භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
+  },
+];
+
+export const CLASS_LOCATIONS: LocationItem[] = [
+  {
+    id: 'sarasavi-akuressa',
+    name: 'සරසවි – අකුරැස්ස',
+    region: 'අකුරැස්ස',
+    mode: 'physical',
+    modeLabel: 'භෞතික පන්ති',
+    description:
+      'අකුරැස්ස ප්‍රදේශයේ සිසුන් සඳහා සරසවි ආයතනයේදී පැවැත්වෙන භෞතික පන්ති. වැඩි විස්තර WhatsApp හරහා ලබාගන්න.',
+  },
+  {
+    id: 'the-best-kotapola',
+    name: 'The Best – කොටපොල',
+    region: 'කොටපොල',
+    mode: 'physical',
+    modeLabel: 'භෞතික පන්ති',
+    description:
+      'කොටපොල ප්‍රදේශයේ සිසුන් සඳහා The Best ආයතනයේදී පැවැත්වෙන භෞතික පන්ති. වැඩි විස්තර WhatsApp හරහා ලබාගන්න.',
+  },
+  {
+    id: 'online-islandwide',
+    name: 'Online – දිවයින පුරා',
+    region: 'ශ්‍රී ලංකාව පුරා',
+    mode: 'online',
+    modeLabel: 'මාර්ගගත පන්ති',
+    description:
+      'ශ්‍රී ලංකාවේ ඕනෑම ප්‍රදේශයක සිට සජීවීව සහ පහසුවෙන් සම්බන්ධ විය හැකි මාර්ගගත භූගෝල විද්‍යා පන්ති.',
+  },
+];
+
+export const TUTE_MATERIALS: GalleryImage[] = [
+  {
+    id: 'tute-intro',
+    src: '/images/tutes/tute-intro-geography.jpg',
+    width: 1600,
+    height: 1142,
+    title: 'භූගෝල විද්‍යාව හඳුන්වා දීම',
+    caption: 'අ.පො.ස. උසස් පෙළ භූගෝල විද්‍යාව මූලික හැඳින්වීමේ නිබන්ධනය',
+  },
+  {
+    id: 'tute-01',
+    src: '/images/tutes/tute-01-systems.jpg',
+    width: 1600,
+    height: 1142,
+    title: 'Tute 01 – පද්ධති සංකල්පය',
+    caption: 'පද්ධති සංකල්පය සහ පෘථිවි උප පද්ධති සම්බන්ධ නිබන්ධනය',
+  },
+  {
+    id: 'tute-02',
+    src: '/images/tutes/tute-02-earth-structure.jpg',
+    width: 1600,
+    height: 1142,
+    title: 'Tute 02 – පෘථිවි ව්‍යුහය හා සංයුතිය',
+    caption: 'භෞතික භූගෝල විද්‍යාව – පෘථිවි ව්‍යුහය හා සංයුතිය',
+  },
+  {
+    id: 'tute-03',
+    src: '/images/tutes/tute-03-data-statistics.jpg',
+    width: 1600,
+    height: 1142,
+    title: 'Tute 03 – දත්ත හා තොරතුරු විශ්ලේෂණය',
+    caption: 'ප්‍රායෝගික භූගෝල විද්‍යාව – දත්ත, තොරතුරු විශ්ලේෂණය හා සංඛ්‍යානය',
+  },
+  {
+    id: 'tute-04',
+    src: '/images/tutes/tute-04-geomorphic.jpg',
+    width: 1280,
+    height: 914,
+    title: 'Tute 04 – භූ රූපික ක්‍රියාවලිය',
+    caption: 'භෞතික භූගෝල විද්‍යාව – අන්තර්ජන්‍ය හා බහිර්ජන්‍ය බලවේග',
+  },
+];
+
+export const STUDENT_WORKS: GalleryImage[] = [
+  {
+    id: 'weda-01',
+    src: '/images/weda/weda-01-mindmap-systems.jpg',
+    width: 929,
+    height: 1258,
+    title: 'පද්ධති සංකල්පය – Mind Map',
+    caption: 'සිසුන් විසින්ම සකස් කළ වර්ණවත් Mind Map කෙටි සටහනක්',
+    category: 'notes',
+  },
+  {
+    id: 'weda-02',
+    src: '/images/weda/weda-02-yellow-mindmap.jpg',
+    width: 1036,
+    height: 1279,
+    title: 'භෞතික භූගෝල විද්‍යාව – සටහන',
+    caption: 'පද්ධති සංකල්පය, ජල ගෝලය, වායු ගෝලය සහ ශිලා ගෝලය ඇතුළත් සම්පූර්ණ Mind Map සටහන',
+    category: 'notes',
+  },
+  {
+    id: 'weda-03',
+    src: '/images/weda/weda-03-dual-mindmap-closeup.jpg',
+    width: 1438,
+    height: 1006,
+    title: 'පද්ධති හා ගෝල – ද්විත්ව Mind Map',
+    caption: 'පැහැදිලි රූප සටහන් සහ සාරාංශගත කරුණු සමඟ නිර්මාණය කළ Mind Map යුගලය',
+    category: 'notes',
+  },
+  {
+    id: 'weda-04',
+    src: '/images/weda/weda-04-wallchart-biosphere.jpg',
+    width: 1030,
+    height: 1280,
+    title: 'පද්ධති සංකල්පය – බිත්ති ප්‍රස්තාරය (01)',
+    caption: 'ජෛව ගෝලීය පද්ධතිය සහ සංවිධාන මට්ටම් ශ්‍රේණි දැක්වෙන නිර්මාණශීලී සටහන',
+    category: 'notes',
+  },
+  {
+    id: 'weda-05',
+    src: '/images/weda/weda-05-wallchart-spheres.jpg',
+    width: 979,
+    height: 1280,
+    title: 'පද්ධති සංකල්පය – බිත්ති ප්‍රස්තාරය (02)',
+    caption: 'ජල ගෝලය, වායු ගෝලය සහ ශිලා ගෝලය පිළිබඳ විස්තරාත්මක සටහන',
+    category: 'notes',
+  },
+  {
+    id: 'weda-06',
+    src: '/images/weda/weda-06-wallchart-full.jpg',
+    width: 960,
+    height: 1280,
+    title: 'සම්පූර්ණ බිත්ති සටහන',
+    caption: 'පාඩම පහසුවෙන් මතක තබා ගැනීමට බිත්තියේ ප්‍රදර්ශනය කර ඇති සම්පූර්ණ චාට් සටහන',
+    category: 'notes',
+  },
+  {
+    id: 'weda-07',
+    src: '/images/weda/weda-07-desk-mindmap.jpg',
+    width: 1600,
+    height: 1028,
+    title: 'පාඩම් මේසය මත Mind Map නිර්මාණ',
+    caption: 'රාත්‍රී පාඩම් අතරතුර සිසුවෙකු සකස් කළ කෙටි සටහන්',
+    category: 'notes',
+  },
+  {
+    id: 'weda-08',
+    src: '/images/weda/weda-08-study-desk.jpg',
+    width: 1280,
+    height: 960,
+    title: 'ඉලක්කය වෙත යන පාඩම් මේසය',
+    caption: 'සැලසුම්සහගතව පාඩම් වැඩ කරන සිසුවෙකුගේ පාඩම් පරිසරය',
+    category: 'study-space',
+  },
+  {
+    id: 'weda-09',
+    src: '/images/weda/weda-09-peradeniya-dream.jpg',
+    width: 1280,
+    height: 960,
+    title: 'සරසවි සිහිනය සහ අධිෂ්ඨානය',
+    caption: 'පේරාදෙණිය විශ්වවිද්‍යාලය ඉලක්ක කරගත් සිසුවෙකුගේ පෙළඹවීමේ සටහන්',
+    category: 'study-space',
+  },
+  {
+    id: 'weda-10',
+    src: '/images/weda/weda-10-study-corner.jpg',
+    width: 960,
+    height: 1280,
+    title: 'ආලෝකමත් පාඩම් කලාපය',
+    caption: 'තමන්ගේම අධ්‍යයන අරමුණු සමඟ සකස් කළ සිසු අධ්‍යයන කලාපය',
+    category: 'study-space',
+  },
+  {
+    id: 'weda-11',
+    src: '/images/weda/weda-11-study-timetable.jpg',
+    width: 960,
+    height: 1280,
+    title: 'සතිපතා පාඩම් කාලසටහන',
+    caption: 'විෂයන් සමබරව අධ්‍යයනය කිරීමට සිසුවෙකු සැකසූ දෛනික කාලසටහන',
+    category: 'study-space',
+  },
+];
+
+export const FEATURED_REVIEW_QUOTE =
+  'කියන්න සතුටුයි සර්, මම මේක හැදුවේ තනියම. පාඩම් කළා මුලින්. ඊට පස්සේ මතකෙන් හැදුවා. පොඩි අඩුපාඩු ටිකක් තිබුණා. ඒ ටිකත් හදාගත්තා. පාඩම් කටපාඩම් වෙන විදියට උගන්නනවට සර්ට පිං. 🙏💚';
+
+export const STUDENT_REVIEWS: GalleryImage[] = [
+  {
+    id: 'review-01',
+    src: '/images/reviews/review-01-featured.jpg',
+    width: 903,
+    height: 1600,
+    title: 'සිසු ප්‍රතිචාරය 01',
+    caption:
+      'පාඩම තනියම මතකයෙන් Mind Map ලෙස නිර්මාණය කළ සිසුවෙකුගේ සැබෑ ප්‍රතිචාරය',
+  },
+  {
+    id: 'review-02',
+    src: '/images/reviews/review-02-enthusiasm.jpg',
+    width: 1080,
+    height: 1392,
+    title: 'සිසු ප්‍රතිචාරය 02',
+    caption: 'පන්තියේ ඉගැන්වීමේ ක්‍රමය නිසා ඉගෙනීමට ඇති වූ උනන්දුව පිළිබඳ ප්‍රතිචාරය',
+  },
+  {
+    id: 'review-03',
+    src: '/images/reviews/review-03-easy-subject.jpg',
+    width: 1080,
+    height: 543,
+    title: 'සිසු ප්‍රතිචාරය 03',
+    caption: 'භූගෝල විද්‍යාව පහසුවෙන් අවබෝධ කරගත් සිසුවෙකුගේ අදහස',
+  },
+  {
+    id: 'review-04',
+    src: '/images/reviews/review-04-marks.jpg',
+    width: 1080,
+    height: 893,
+    title: 'සිසු ප්‍රතිචාරය 04',
+    caption:
+      'පැහැදිලි ඉගැන්වීම හරහා ලකුණු වර්ධනය කරගත් සිසුවෙකුගේ ප්‍රතිචාරය (පෞද්ගලික තොරතුරු ආරක්ෂා කර ඇත)',
+  },
+  {
+    id: 'review-05',
+    src: '/images/reviews/review-05-recording.jpg',
+    width: 1080,
+    height: 1005,
+    title: 'සිසු ප්‍රතිචාරය 05',
+    caption:
+      'පටිගත කළ පාඩම නැරඹීමෙන් පසු පැහැදිලි අවබෝධයක් ලැබූ සිසුවෙකුගේ ප්‍රතිචාරය (පෞද්ගලික තොරතුරු ආරක්ෂා කර ඇත)',
+  },
+];
