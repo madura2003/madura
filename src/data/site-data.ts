@@ -23,6 +23,18 @@ export interface LocationItem {
   description: string;
 }
 
+export interface BankAccount {
+  id: string;
+  bankNameSi: string;
+  bankNameEn: string;
+  bankShort: string;
+  accountNumber: string;
+  accountHolder: string;
+  branchSi: string;
+  branchEn: string;
+  accent: 'boc' | 'peoples';
+}
+
 export interface GalleryImage {
   id: string;
   src: string;
@@ -81,6 +93,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'මුල් පිටුව', href: '#home' },
   { label: 'ගුරුවරයා පිළිබඳ', href: '#about' },
   { label: 'පන්ති කාලසටහන', href: '#schedule' },
+  { label: 'ගෙවීම් ක්‍රම', href: '#payment' },
   { label: 'අපේ ළමයින්ගේ වැඩ', href: '#student-work' },
   { label: 'සිසුන්ගේ අදහස්', href: '#reviews' },
   { label: 'සම්බන්ධ වන්න', href: '#contact' },
@@ -162,6 +175,37 @@ export const CLASS_LOCATIONS: LocationItem[] = [
       'ශ්‍රී ලංකාවේ ඕනෑම ප්‍රදේශයක සිට සජීවීව සහ පහසුවෙන් සම්බන්ධ විය හැකි මාර්ගගත භූගෝල විද්‍යා පන්ති.',
   },
 ];
+
+export const PAYMENT_ACCOUNTS: BankAccount[] = [
+  {
+    id: 'boc-akuressa',
+    bankNameSi: 'ලංකා බැංකුව',
+    bankNameEn: 'Bank of Ceylon',
+    bankShort: 'BOC',
+    accountNumber: '93167183',
+    accountHolder: 'E.N.MADURA KOKILA',
+    branchSi: 'අකුරැස්ස ශාඛාව',
+    branchEn: 'Akuressa Branch',
+    accent: 'boc',
+  },
+  {
+    id: 'peoples-akuressa',
+    bankNameSi: 'මහජන බැංකුව',
+    bankNameEn: "People's Bank",
+    bankShort: "PEOPLE'S BANK",
+    accountNumber: '117200140074869',
+    accountHolder: 'E.N.MADURA KOKILA',
+    branchSi: 'අකුරැස්ස ශාඛාව',
+    branchEn: 'Akuressa Branch',
+    accent: 'peoples',
+  },
+];
+
+export const PAYMENT_DELIVERY_NOTE =
+  'මුදල් ගෙවීමෙන් පසු ඔබගේ නිබන්ධන නිවසටම එවනු ලැබේ.';
+
+export const PAYMENT_SLIP_WHATSAPP_MESSAGE =
+  'ආයුබෝවන් සර්, පන්ති ගාස්තු ගෙවීම සිදු කළා. මගේ ගෙවීම් රිසිට්පත (Payment Slip) සහ නිබන්ධන එවිය යුතු ලිපිනය මෙහි එවමි.';
 
 export const TUTE_MATERIALS: GalleryImage[] = [
   {

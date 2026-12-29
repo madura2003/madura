@@ -3,6 +3,7 @@ import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
 import ScheduleSection from '@/components/ScheduleSection';
 import LocationsSection from '@/components/LocationsSection';
+import PaymentSection from '@/components/PaymentSection';
 import StudentWorkSection from '@/components/StudentWorkSection';
 import ReviewsSection from '@/components/ReviewsSection';
 import SocialMediaSection from '@/components/SocialMediaSection';
@@ -19,6 +20,7 @@ export default function HomePage() {
         <AboutSection />
         <ScheduleSection />
         <LocationsSection />
+        <PaymentSection />
         <StudentWorkSection />
         <ReviewsSection />
         <SocialMediaSection />

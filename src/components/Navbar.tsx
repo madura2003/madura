@@ -95,7 +95,7 @@ export default function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className={`px-3 py-2 rounded-lg text-[0.9rem] font-medium whitespace-nowrap transition-colors ${
+                  className={`px-2.5 py-2 rounded-lg text-[0.9rem] font-medium whitespace-nowrap transition-colors ${
                     isActive
                       ? 'text-emerald bg-emerald/8'
                       : 'text-charcoal/80 hover:text-forest hover:bg-forest/5'
