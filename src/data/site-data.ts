@@ -6,11 +6,13 @@ export interface NavLink {
 export interface ClassItem {
   id: string;
   name: string;
-  batch: '2027' | '2028';
+  subtitle?: string;
+  batch: '2027' | '2028' | '2029';
   type: string;
   day: string;
   time: string;
   period: string;
+  note?: string;
   whatsappMessage: string;
 }
 
@@ -112,50 +114,77 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'සම්බන්ධ වන්න', href: '#contact' },
 ];
 
+export const SCHEDULE_ANNOUNCEMENT = {
+  badge: '2027 දෙවන කණ්ඩායම • නව ඇරඹුම',
+  title: '2027 දෙවන කණ්ඩායම මුල සිට ආරම්භ වේ',
+  subtitle: '2027 Geography Theory & Revision – ජනවාරි',
+  topics: 'භූ රූපික ක්‍රියාවලිය හා ලෝක ජන සංඛ්‍යාව',
+  whatsappMessage:
+    'ආයුබෝවන් සර්, ජනවාරි මස මුල සිට ආරම්භ වන 2027 දෙවන කණ්ඩායම (භූ රූපික ක්‍රියාවලිය හා ලෝක ජන සංඛ්‍යාව) සඳහා සම්බන්ධ වීමට විස්තර දැනගැනීමට කැමතියි.',
+} as const;
+
 export const CLASS_SCHEDULE: ClassItem[] = [
   {
-    id: '2027-theory',
+    id: '2027-theory-physical',
     name: '2027 Theory',
+    subtitle: 'භෞතික භූගෝල විද්‍යාව',
     batch: '2027',
     type: 'Theory',
-    day: 'බදාදා',
+    day: 'සෑම බදාදා දිනකම',
     time: '6:00 – 8:00',
     period: 'ප.ව.',
+    note: '2028 Theory පන්තියද මෙම 2027 Theory පන්තිය සමඟම පැවැත්වේ',
     whatsappMessage:
-      'ආයුබෝවන් සර්, 2027 Theory (බදාදා ප.ව. 6:00 – 8:00) භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
+      'ආයුබෝවන් සර්, 2027 Theory – භෞතික භූගෝල විද්‍යාව (බදාදා ප.ව. 6:00 – 8:00) පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
   },
   {
-    id: '2027-revision',
-    name: '2027 Revision',
+    id: '2027-theory-human',
+    name: '2027 Theory',
+    subtitle: 'මානුෂ භූගෝල විද්‍යාව',
     batch: '2027',
-    type: 'Revision',
-    day: 'බදාදා',
+    type: 'Theory',
+    day: 'සෑම බදාදා දිනකම',
     time: '8:15 – 10:15',
     period: 'රාත්‍රී',
     whatsappMessage:
-      'ආයුබෝවන් සර්, 2027 Revision (බදාදා රාත්‍රී 8:15 – 10:15) භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
+      'ආයුබෝවන් සර්, 2027 Theory – මානුෂ භූගෝල විද්‍යාව (බදාදා රාත්‍රී 8:15 – 10:15) පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
   },
   {
-    id: '2027-paper',
-    name: '2027 Paper Class',
+    id: '2027-revision-paper',
+    name: '2027 Revision & Paper Class',
+    subtitle: 'පුනරීක්ෂණ සහ ප්‍රශ්න පත්‍ර පන්තිය',
     batch: '2027',
-    type: 'Paper Class',
-    day: 'සෙනසුරාදා',
-    time: '8:00 – 10:00',
-    period: 'රාත්‍රී',
+    type: 'Revision & Paper',
+    day: 'සෑම සෙනසුරාදා දිනකම',
+    time: '6:00 – 10:00',
+    period: 'ප.ව.',
     whatsappMessage:
-      'ආයුබෝවන් සර්, 2027 Paper Class (සෙනසුරාදා රාත්‍රී 8:00 – 10:00) භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
+      'ආයුබෝවන් සර්, 2027 Revision & Paper Class (සෙනසුරාදා ප.ව. 6:00 – 10:00) පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
   },
   {
     id: '2028-theory',
     name: '2028 Theory',
+    subtitle: 'භෞතික භූගෝල විද්‍යාව',
     batch: '2028',
     type: 'Theory',
-    day: 'බදාදා',
+    day: 'සෑම බදාදා දිනකම',
+    time: '6:00 – 8:00',
+    period: 'ප.ව.',
+    note: '2027 Theory පන්තිය සමඟම පැවැත්වේ',
+    whatsappMessage:
+      'ආයුබෝවන් සර්, 2028 Theory (බදාදා ප.ව. 6:00 – 8:00) භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
+  },
+  {
+    id: '2029-theory',
+    name: '2029 Theory',
+    subtitle: 'අ.පො.ස. උසස් පෙළ භූගෝල විද්‍යාව – Theory',
+    batch: '2029',
+    type: 'Theory',
+    day: 'සෑම ඉරිදා දිනකම',
     time: '6:00 – 8:00',
     period: 'ප.ව.',
     whatsappMessage:
-      'ආයුබෝවන් සර්, 2028 Theory (බදාදා ප.ව. 6:00 – 8:00) භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
+      'ආයුබෝවන් සර්, 2029 Theory (ඉරිදා ප.ව. 6:00 – 8:00) භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
   },
 ];
 
