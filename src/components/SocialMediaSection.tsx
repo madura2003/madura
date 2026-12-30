@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { CONTACT } from '@/data/site-data';
-import { TikTokIcon, YouTubeIcon } from './BrandIcons';
+import { CONTACT, TEACHER_INFO } from '@/data/site-data';
+import { FacebookIcon, TikTokIcon, YouTubeIcon } from './BrandIcons';
 import Reveal from './Reveal';
 
 export default function SocialMediaSection() {
@@ -20,11 +20,11 @@ export default function SocialMediaSection() {
             අධ්‍යාපනික වීඩියෝ සමඟ එක්වන්න
           </h2>
           <p className="mt-2.5 text-base text-muted leading-relaxed">
-            භූගෝල විද්‍යාවට අදාළ පාඩම්, කෙටි ඉඟි සහ ප්‍රයෝජනවත් අධ්‍යාපනික අන්තර්ගතයන් නැරඹීමට YouTube සහ TikTok නාලිකා Follow කරන්න.
+            භූගෝල විද්‍යාවට අදාළ පාඩම්, කෙටි ඉඟි සහ ප්‍රවර්ධන වීඩියෝ නැරඹීමට YouTube, TikTok සහ Facebook සමඟ එක්වන්න.
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {/* YouTube Card */}
           <Reveal>
             <a
@@ -73,6 +73,34 @@ export default function SocialMediaSection() {
                 </p>
                 <p className="mt-1.5 text-xs sm:text-sm text-charcoal/75">
                   කෙටි භූගෝල විද්‍යා කරුණු සහ මතක තබාගැනීමේ ඉඟි
+                </p>
+              </div>
+              <span className="w-10 h-10 rounded-full bg-ivory group-hover:bg-forest text-forest group-hover:text-gold flex items-center justify-center shrink-0 transition-colors">
+                <ArrowUpRight className="w-5 h-5" />
+              </span>
+            </a>
+          </Reveal>
+
+          {/* Facebook Promo Card */}
+          <Reveal delayMs={160}>
+            <a
+              href={CONTACT.facebookPromoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group h-full flex items-center gap-5 rounded-3xl bg-white border border-forest/10 hover:border-[#1877F2]/40 p-6 sm:p-7 shadow-card hover:shadow-elevated transition-all"
+            >
+              <div className="w-16 h-16 rounded-2xl bg-[#1877F2]/10 text-[#1877F2] flex items-center justify-center shrink-0 group-hover:bg-[#1877F2] group-hover:text-white transition-colors">
+                <FacebookIcon className="w-7 h-7" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-en text-xl font-extrabold text-forest group-hover:text-[#1877F2] transition-colors">
+                  Facebook
+                </p>
+                <p className="text-xs sm:text-sm font-semibold text-muted truncate">
+                  ප්‍රවර්ධන වීඩියෝව (Promo Reel)
+                </p>
+                <p className="mt-1.5 text-xs sm:text-sm text-charcoal/75">
+                  {TEACHER_INFO.slogan} හැඳින්වීමේ වීඩියෝව නරඹන්න
                 </p>
               </div>
               <span className="w-10 h-10 rounded-full bg-ivory group-hover:bg-forest text-forest group-hover:text-gold flex items-center justify-center shrink-0 transition-colors">

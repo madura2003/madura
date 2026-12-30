@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
+import VideoShowcaseSection from '@/components/VideoShowcaseSection';
 import ScheduleSection from '@/components/ScheduleSection';
 import LocationsSection from '@/components/LocationsSection';
 import PaymentSection from '@/components/PaymentSection';
@@ -18,6 +19,7 @@ export default function HomePage() {
       <main className="flex-1">
         <HeroSection />
         <AboutSection />
+        <VideoShowcaseSection />
         <ScheduleSection />
         <LocationsSection />
         <PaymentSection />

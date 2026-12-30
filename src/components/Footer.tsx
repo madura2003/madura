@@ -9,6 +9,7 @@ import {
 } from '@/data/site-data';
 import {
   CompassMark,
+  FacebookIcon,
   TikTokIcon,
   WhatsAppIcon,
   YouTubeIcon,
@@ -74,6 +75,15 @@ export default function Footer() {
                 className="w-10 h-10 rounded-xl bg-ivory/8 hover:bg-ivory hover:text-forest-dark text-ivory flex items-center justify-center transition-colors border border-ivory/10"
               >
                 <TikTokIcon className="w-5 h-5" />
+              </a>
+              <a
+                href={CONTACT.facebookPromoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="w-10 h-10 rounded-xl bg-ivory/8 hover:bg-[#1877F2] text-ivory flex items-center justify-center transition-colors border border-ivory/10"
+              >
+                <FacebookIcon className="w-5 h-5" />
               </a>
             </div>
           </div>

@@ -1,9 +1,18 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Landmark, MapPin, Truck, User } from 'lucide-react';
+import {
+  Check,
+  Copy,
+  Landmark,
+  MapPin,
+  Sparkles,
+  Truck,
+  User,
+} from 'lucide-react';
 import {
   buildWhatsAppUrl,
+  CLASS_FEES,
   PAYMENT_ACCOUNTS,
   PAYMENT_DELIVERY_NOTE,
   PAYMENT_SLIP_WHATSAPP_MESSAGE,
@@ -81,16 +90,88 @@ export default function PaymentSection() {
           <div className="inline-flex items-center gap-3 mb-3">
             <span className="h-[2px] w-7 bg-gold" aria-hidden="true" />
             <span className="text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-gold font-en">
-              Payment Methods
+              Class Fees &amp; Payment
             </span>
             <span className="h-[2px] w-7 bg-gold" aria-hidden="true" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-ivory leading-tight">
-            මුදල් ගෙවීමේ ක්‍රමවේදය
+            පන්ති ගාස්තු සහ ගෙවීම් ක්‍රමවේදය
           </h2>
           <p className="mt-2.5 text-base text-ivory/80 leading-relaxed">
-            පහත සඳහන් ඕනෑම බැංකු ගිණුමකට මුදල් තැන්පත් කර හෝ Online Transfer මඟින් පන්ති ගාස්තු ගෙවිය හැකිය.
+            පන්ති ගාස්තු විස්තර පරීක්ෂා කර පහත සඳහන් ඕනෑම බැංකු ගිණුමකට මුදල් තැන්පත් කර හෝ Online Transfer මඟින් ගෙවිය හැකිය.
           </p>
+        </Reveal>
+
+        {/* Class Fees Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto mb-14">
+          {CLASS_FEES.map((fee, index) => (
+            <Reveal key={fee.id} delayMs={index * 60}>
+              <article
+                className={`h-full rounded-3xl p-6 shadow-elevated flex flex-col justify-between transition-all ${
+                  fee.highlight
+                    ? 'bg-gradient-to-br from-[#FBF6E8] to-white text-charcoal border-2 border-gold'
+                    : 'bg-white text-charcoal border border-gold/25'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold font-en uppercase tracking-wider ${
+                        fee.highlight
+                          ? 'bg-gold text-forest-dark'
+                          : 'bg-emerald-soft text-emerald'
+                      }`}
+                    >
+                      {fee.highlight && <Sparkles className="w-3 h-3" />}
+                      {fee.highlight ? 'විශේෂ පැකේජය' : fee.batchLabel}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-extrabold text-forest leading-snug">
+                    {fee.title}
+                  </h3>
+
+                  <div className="mt-5 pb-4 border-b border-forest/10">
+                    <p className="tabular-nums text-3xl font-extrabold text-forest leading-none">
+                      {fee.price}
+                    </p>
+                    <p className="mt-2 text-xs font-semibold text-emerald">
+                      {fee.periodLabel}
+                    </p>
+                  </div>
+
+                  <p className="mt-4 text-sm text-muted leading-relaxed">
+                    {fee.subtitle}
+                  </p>
+                </div>
+
+                <a
+                  href={buildWhatsAppUrl(fee.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mt-6 w-full inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold transition-colors shadow-sm ${
+                    fee.highlight
+                      ? 'bg-forest hover:bg-emerald text-gold'
+                      : 'bg-forest hover:bg-emerald text-ivory'
+                  }`}
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>විමසන්න / ලියාපදිංචි වන්න</span>
+                </a>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Bank Accounts Heading */}
+        <Reveal className="text-center max-w-2xl mx-auto mb-8">
+          <div className="inline-flex items-center gap-3">
+            <span className="h-[1px] w-8 bg-gold/60" aria-hidden="true" />
+            <h3 className="text-xl sm:text-2xl font-extrabold text-ivory">
+              බැංකු ගිණුම් විස්තර
+            </h3>
+            <span className="h-[1px] w-8 bg-gold/60" aria-hidden="true" />
+          </div>
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">

@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: `${TEACHER_INFO.nameSi} | A/L Geography – ${TEACHER_INFO.slogan}`,
   description:
-    'මධුර කෝකිල (BSc Hons in GIS – University of Peradeniya) – අ.පො.ස. උසස් පෙළ භූගෝල විද්‍යාව (සිංහල මාධ්‍යය). 2027/2028 Theory, Revision සහ Paper Class. සරසවි අකුරැස්ස, The Best කොටපොල සහ Online දිවයින පුරා.',
+    'මධුර කෝකිල (BSc Hons in GIS – University of Peradeniya) – අ.පො.ස. උසස් පෙළ භූගෝල විද්‍යාව (සිංහල මාධ්‍යය). 2027/2028/2029 Theory, Revision සහ Paper Class. සරසවි අකුරැස්ස, The Best කොටපොල සහ Online දිවයින පුරා.',
   keywords: [
     'Madura Kokila',
     'මධුර කෝකිල',
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     'උසස් පෙළ භූගෝල විද්‍යාව',
     'Sinhala Medium Geography',
     'GIS University of Peradeniya',
-    'හීන අස්වද්දන්න GEO පන්තිය',
+    'හීන අස්වද්දන GEO පන්තිය',
     'Geography Akuressa',
     'Geography Kotapola',
     'Online Geography Sri Lanka',

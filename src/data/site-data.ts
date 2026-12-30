@@ -35,6 +35,17 @@ export interface BankAccount {
   accent: 'boc' | 'peoples';
 }
 
+export interface ClassFeeItem {
+  id: string;
+  title: string;
+  batchLabel: string;
+  price: string;
+  periodLabel: string;
+  subtitle: string;
+  highlight: boolean;
+  whatsappMessage: string;
+}
+
 export interface GalleryImage {
   id: string;
   src: string;
@@ -48,7 +59,7 @@ export interface GalleryImage {
 export const TEACHER_INFO = {
   nameSi: 'මධුර කෝකිල',
   nameEn: 'Madura Kokila',
-  slogan: 'හීන අස්වද්දන්න GEO පන්තිය',
+  slogan: 'හීන අස්වද්දන GEO පන්තිය',
   subject: 'අ.පො.ස. උසස් පෙළ භූගෝල විද්‍යාව – සිංහල මාධ්‍යය',
   subjectShort: 'A/L Geography • Sinhala Medium',
   qualification: 'BSc (Hons) in Geographical Information Science (GIS)',
@@ -72,6 +83,7 @@ export const CONTACT = {
   youtubeHandle: '@MaduraKokila-i7e',
   tiktokUrl: 'https://www.tiktok.com/@madura.kokila?_r=1&_t=ZS-9CVmLtWCnsw',
   tiktokHandle: '@madura.kokila',
+  facebookPromoUrl: 'https://www.facebook.com/share/r/1RAUoDEEcQ/',
 } as const;
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '/madura';
@@ -91,11 +103,12 @@ export function buildWhatsAppUrl(customMessage?: string): string {
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'මුල් පිටුව', href: '#home' },
-  { label: 'ගුරුවරයා පිළිබඳ', href: '#about' },
-  { label: 'පන්ති කාලසටහන', href: '#schedule' },
-  { label: 'ගෙවීම් ක්‍රම', href: '#payment' },
-  { label: 'අපේ ළමයින්ගේ වැඩ', href: '#student-work' },
-  { label: 'සිසුන්ගේ අදහස්', href: '#reviews' },
+  { label: 'ගුරුවරයා', href: '#about' },
+  { label: 'පළමු පාඩම', href: '#videos' },
+  { label: 'කාලසටහන', href: '#schedule' },
+  { label: 'ගාස්තු හා ගෙවීම්', href: '#payment' },
+  { label: 'ළමයින්ගේ වැඩ', href: '#student-work' },
+  { label: 'සිසු අදහස්', href: '#reviews' },
   { label: 'සම්බන්ධ වන්න', href: '#contact' },
 ];
 
@@ -175,6 +188,73 @@ export const CLASS_LOCATIONS: LocationItem[] = [
       'ශ්‍රී ලංකාවේ ඕනෑම ප්‍රදේශයක සිට සජීවීව සහ පහසුවෙන් සම්බන්ධ විය හැකි මාර්ගගත භූගෝල විද්‍යා පන්ති.',
   },
 ];
+
+export const CLASS_FEES: ClassFeeItem[] = [
+  {
+    id: '2027-full',
+    title: '2027 Theory & Revision & Paper Class',
+    batchLabel: '2027 A/L',
+    price: 'රු. 3,000/=',
+    periodLabel: 'මාසික පන්ති ගාස්තුව',
+    subtitle: 'Theory, Revision සහ Paper Class සියල්ලම ඇතුළත්',
+    highlight: false,
+    whatsappMessage:
+      'ආයුබෝවන් සර්, 2027 Theory & Revision & Paper Class (රු. 3,000/=) සඳහා ලියාපදිංචි වීමට වැඩි විස්තර දැනගැනීමට කැමතියි.',
+  },
+  {
+    id: '2028-theory-fee',
+    title: '2028 Theory',
+    batchLabel: '2028 A/L',
+    price: 'රු. 2,500/=',
+    periodLabel: 'මාසික පන්ති ගාස්තුව',
+    subtitle: 'අ.පො.ස. උසස් පෙළ භූගෝල විද්‍යාව – Theory',
+    highlight: false,
+    whatsappMessage:
+      'ආයුබෝවන් සර්, 2028 Theory (රු. 2,500/=) පන්තිය සඳහා ලියාපදිංචි වීමට වැඩි විස්තර දැනගැනීමට කැමතියි.',
+  },
+  {
+    id: '2029-theory-fee',
+    title: '2029 Theory',
+    batchLabel: '2029 A/L',
+    price: 'රු. 2,500/=',
+    periodLabel: 'මාසික පන්ති ගාස්තුව',
+    subtitle: 'අ.පො.ස. උසස් පෙළ භූගෝල විද්‍යාව – Theory',
+    highlight: false,
+    whatsappMessage:
+      'ආයුබෝවන් සර්, 2029 Theory (රු. 2,500/=) පන්තිය සඳහා ලියාපදිංචි වීමට වැඩි විස්තර දැනගැනීමට කැමතියි.',
+  },
+  {
+    id: 'past-recordings-package',
+    title: 'පසුගිය පාඩම් Recording සහ නිබන්ධන පැකේජය',
+    batchLabel: 'Special Package',
+    price: 'රු. 5,000/=',
+    periodLabel: 'සම්පූර්ණ පැකේජ ගාස්තුව',
+    subtitle: 'පසුගිය සියලුම පාඩම් Recordings සහ නිබන්ධන ඇතුළත්',
+    highlight: true,
+    whatsappMessage:
+      'ආයුබෝවන් සර්, පසුගිය පාඩම් Recording සහ නිබන්ධන පැකේජය (රු. 5,000/=) ලබා ගැනීමට වැඩි විස්තර දැනගැනීමට කැමතියි.',
+  },
+];
+
+export const FIRST_RECORDING = {
+  youtubeId: '9eMIWYj_ygc',
+  youtubeUrl: 'https://youtu.be/9eMIWYj_ygc?si=KXLtYfLKu14Ety7i',
+  title: 'පද්ධති සංකල්පය – DAY 01',
+  badge: 'පළවෙනි Recording එක • නොමිලේ නරඹන්න',
+  teacherNote:
+    'පුතා පළවෙනි Recording එක බලලා පුතාට තේරෙනවානම් පුතාට පුළුවන් පන්තියට සම්බන්ධ වන්න.',
+  whatsappMessage:
+    'ආයුබෝවන් සර්, පළවෙනි Recording එක බැලුවා. භූගෝල විද්‍යා පන්තියට සම්බන්ධ වීම සඳහා වැඩි විස්තර දැනගැනීමට කැමතියි.',
+} as const;
+
+export const PROMO_VIDEO = {
+  url: 'https://www.facebook.com/share/r/1RAUoDEEcQ/',
+  platform: 'Facebook Reel',
+  title: 'හීන අස්වද්දන GEO පන්තිය – ප්‍රවර්ධන වීඩියෝව',
+  description:
+    'අපේ භූගෝල විද්‍යා පන්තියේ විශේෂත්වය, ඉගැන්වීම් රටාව සහ සිසුන් වෙනුවෙන් ලැබෙන වැඩපිළිවෙළ කෙටියෙන් නරඹන්න.',
+  posterSrc: withBasePath('/images/teacher/madura-portrait.jpg'),
+} as const;
 
 export const PAYMENT_ACCOUNTS: BankAccount[] = [
   {

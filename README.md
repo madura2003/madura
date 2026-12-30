@@ -1,6 +1,6 @@
 # මධුර කෝකිල | A/L Geography Official Website
 
-**හීන අස්වද්දන්න GEO පන්තිය** — Official educational website for **මධුර කෝකිල (Madura Kokila)**, Sri Lankan Advanced Level Geography teacher (Sinhala Medium), *BSc (Hons) in Geographical Information Science (GIS), University of Peradeniya*.
+**හීන අස්වද්දන GEO පන්තිය** — Official educational website for **මධුර කෝකිල (Madura Kokila)**, Sri Lankan Advanced Level Geography teacher (Sinhala Medium), *BSc (Hons) in Geographical Information Science (GIS), University of Peradeniya*.
 
 ## Features
 

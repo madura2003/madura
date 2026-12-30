@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { Award, CalendarDays, GraduationCap } from 'lucide-react';
+import { Award, CalendarDays, GraduationCap, PlayCircle } from 'lucide-react';
 import { buildWhatsAppUrl, TEACHER_INFO, withBasePath } from '@/data/site-data';
 import { WhatsAppIcon } from './BrandIcons';
 
@@ -94,6 +94,16 @@ export default function HeroSection() {
                 <span>පන්ති කාලසටහන බලන්න</span>
               </a>
             </div>
+
+            <a
+              href="#videos"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-[#e8cc8c] transition-colors group"
+            >
+              <PlayCircle className="w-4 h-4 shrink-0" />
+              <span className="underline decoration-gold/40 underline-offset-4 group-hover:decoration-gold">
+                පළවෙනි Recording එක නොමිලේ නරඹන්න →
+              </span>
+            </a>
           </div>
 
           {/* Right Editorial Portrait Column */}
